@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
+<title>Política de privacidad — Caminar sin rumbo</title>
+<script>
+  const modos = ['auto', 'light', 'dark'];
+  let modo = 'auto';
+  try { modo = localStorage.getItem('tema') || 'auto'; } catch (e) {}
+  const oscuro = matchMedia('(prefers-color-scheme: dark)');
+  function aplicar() {
+    document.documentElement.dataset.theme = modo === 'auto' ? (oscuro.matches ? 'dark' : 'light') : modo;
+  }
+  oscuro.addEventListener('change', aplicar);
+  aplicar();
+</script>
+<style>
+  :root { color-scheme: light dark; --fondo: #f7f7f7; --tinta: #333333; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; --fondo: #181818; --tinta: #e8e8e8; }
+  body { margin: 0 auto; max-width: 42rem; padding: 2rem 1.25rem; background: var(--fondo); color: var(--tinta); font: 1.05rem/1.6 system-ui, sans-serif; }
+  button { font: inherit; color: var(--tinta); background: var(--fondo); border: 2px solid var(--tinta); border-radius: 8px; padding: .4rem .8rem; }
+  h1 { line-height: 1.2; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<button type="button" id="tema"></button>
+<h1>Política de privacidad de Caminar sin rumbo</h1>
+<p>Desarrollador: SoyChusitoGames. Última actualización: 28 de diciembre de 2026.</p>
+<p><strong>El juego no recopila ni comparte datos personales.</strong> No se conecta a internet, no tiene anuncios, compras, cuentas ni herramientas de análisis.</p>
+<h2>Qué se guarda en tu dispositivo</h2>
+<p>Tus pasos, tu récord, tus ajustes y, si lo escribes, el nombre para el certificado. El desarrollador no recibe esa información. Si tienes activada la copia de seguridad de Android, Google puede guardarla en tu propia cuenta.</p>
+<h2>Certificados</h2>
+<p>La imagen del certificado sólo sale del juego si tú eliges guardarla o compartirla con otra aplicación.</p>
+<h2>Cómo borrar tus datos</h2>
+<p>«Ajustes → Borrar mi progreso» elimina pasos, récord y premios. Para borrar todo, incluido el nombre, borra los datos de la aplicación en los ajustes de Android o desinstálala.</p>
+<h2>Contacto</h2>
+<p>Escribe al correo de contacto que aparece en la ficha del juego en Google Play.</p>
+<script>
+  const boton = document.getElementById('tema');
+  const nombres = { auto: 'Auto', light: 'Claro', dark: 'Oscuro' };
+  const rotular = () => { boton.textContent = 'Tema: ' + nombres[modo]; };
+  boton.onclick = () => {
+    modo = modos[(modos.indexOf(modo) + 1) % 3];
+    try { localStorage.setItem('tema', modo); } catch (e) {}
+    aplicar(); rotular();
+  };
+  rotular();
+</script>
+</body>
+</html>
